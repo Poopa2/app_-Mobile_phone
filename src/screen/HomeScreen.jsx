@@ -1,17 +1,10 @@
 import {
-
-Platform,
-
-StyleSheet,
-
-View,
-
-Text,
-
-Image,
-
-TextInput,
-
+  Platform,
+  StyleSheet,
+  View,
+  Text,
+  Image,
+  TextInput,
 } from "react-native";
 
 import React from "react";
@@ -22,124 +15,92 @@ import Header from "../components/Header";
 
 import { SafeAreaView } from "react-native-safe-area-context"; // 1. Import เข้ามา
 
-
+import Category from "../components/Category";
 
 const HomeScreen = () => {
+  return (
+    // 2. เปลี่ยนจาก View เป็น SafeAreaView
 
-return (
+    <SafeAreaView style={styles.container}>
+      <LinearGradient
+        // Background Linear Gradient
 
-// 2. เปลี่ยนจาก View เป็น SafeAreaView
+        colors={["rgba(74, 144, 226, 0.6)", "transparent"]}
+        style={styles.background}
+      />
 
-<SafeAreaView style={styles.container}>
+      <Header />
 
-<LinearGradient
+      <Text style={styles.headingText}>Match Your Style</Text>
+      <View style={styles.inputContainer}>
+        <Image
+          source={require("../assets/search.png")}
+          style={styles.searchIcon}
+        />
+        <TextInput placeholder="Search" style={styles.textInput} />
+      </View>
 
-// Background Linear Gradient
-
-colors={["rgba(74, 144, 226, 0.6)", "transparent"]}
-
-style={styles.background}
-
-/>
-
-<Header />
-
-<Text style={styles.headingText}>Match Your Style</Text>
-
-<View style={styles.inputContainer}>
-
-<Image
-
-source={require("../assets/search.png")}
-
-style={styles.searchIcon}
-
-/>
-
-<TextInput placeholder="Search" style={styles.textInput} />
-
-</View>
-
-</SafeAreaView> // 2. เปลี่ยนจาก View เป็น SafeAreaView
-
-);
-
+      <Category />
+    </SafeAreaView> // 2. เปลี่ยนจาก View เป็น SafeAreaView
+  );
 };
-
-
 
 export default HomeScreen;
 
-
-
 const styles = StyleSheet.create({
+  container: {
+    flex: 1,
 
-container: {
+    backgroundColor: "white",
 
-flex: 1,
+    padding: 20,
 
-backgroundColor: "white",
+    marginTop: Platform.OS === "android" ? 25 : 0, // <-- เพิ่มกลับเข้ามา ถูกต้องแล้ว
+  },
 
-padding: 20,
+  background: {
+    position: "absolute",
 
-marginTop: Platform.OS === 'android' ? 25 : 0, // <-- เพิ่มกลับเข้ามา ถูกต้องแล้ว
+    left: 0,
 
-},
+    right: 0,
 
-background: {
+    top: 0,
 
-position: "absolute",
+    height: 300,
+  },
 
-left: 0,
+  headingText: {
+    fontSize: 28,
 
-right: 0,
+    color: "#000000",
 
-top: 0,
+    marginVertical: 20,
+  },
 
-height: 300,
+  inputContainer: {
+    width: "100%",
 
-},
+    backgroundColor: "#FFFFFF",
 
-headingText: {
+    height: 48,
 
-fontSize: 28,
+    borderRadius: 12,
 
-color: "#000000",
+    alignItems: "center",
 
-marginVertical: 20,
+    flexDirection: "row",
+  },
 
-},
+  searchIcon: {
+    height: 26,
 
-inputContainer: {
+    width: 26,
 
-width: "100%",
+    marginHorizontal: 12,
+  },
 
-backgroundColor: "#FFFFFF",
-
-height: 48,
-
-borderRadius: 12,
-
-alignItems: "center",
-
-flexDirection: "row",
-
-},
-
-searchIcon: {
-
-height: 26,
-
-width: 26,
-
-marginHorizontal: 12,
-
-},
-
-textInput: {
-
-fontSize: 18,
-
-},
-
+  textInput: {
+    fontSize: 18,
+  },
 });
