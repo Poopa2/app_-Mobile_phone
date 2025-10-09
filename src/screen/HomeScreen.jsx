@@ -17,6 +17,8 @@ import { SafeAreaView } from "react-native-safe-area-context"; // 1. Import เ�
 
 import Category from "../components/Category";
 
+import ProductCard from "../components/ProductCard";
+
 const HomeScreen = () => {
   return (
     // 2. เปลี่ยนจาก View เป็น SafeAreaView
@@ -41,6 +43,11 @@ const HomeScreen = () => {
       </View>
 
       <Category />
+            <View style={{ flexDirection: "row" }}>
+        <ProductCard />
+        <ProductCard />
+      </View>
+
     </SafeAreaView> // 2. เปลี่ยนจาก View เป็น SafeAreaView
   );
 };
