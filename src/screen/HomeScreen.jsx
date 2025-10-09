@@ -1,15 +1,17 @@
 import { Platform, StyleSheet, View } from "react-native";
 import React from "react";
 import { LinearGradient } from "expo-linear-gradient";
+import Header from "../components/Header"; // 1. Import Header เข้ามา
 
 const HomeScreen = () => {
   return (
-    <View style={styles.container}>
+   <View style={styles.container}>
       <LinearGradient
         // Background Linear Gradient
         colors={["rgba(74, 144, 226, 0.6)", "transparent"]}
         style={styles.background}
       />
+      <Header />
     </View>
   );
 };
@@ -19,10 +21,9 @@ export default HomeScreen;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: "#FFFFFF", // พื้นหลังสีขาว
+    backgroundColor: "white",
     marginTop: Platform.OS == "android" ? 25 : 0,
+    padding: 20, // 3. เพิ่ม padding
   },
   background: {
     position: "absolute",
@@ -31,14 +32,5 @@ const styles = StyleSheet.create({
     top: 0,
     height: 300,
   },
-  button: {
-    padding: 15,
-    alignItems: "center",
-    borderRadius: 5,
-  },
-  text: {
-    backgroundColor: "transparent",
-    fontSize: 15,
-    color: "#fff",
-  },
 });
+
