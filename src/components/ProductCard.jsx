@@ -1,22 +1,33 @@
-import { Image, StyleSheet, Text, View } from "react-native";
-import React from "react";
-import AntDesign from "react-native-vector-icons/AntDesign";
+import { Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import React, { useState } from "react";
+// 1. เปลี่ยน import จาก AntDesign เป็น FontAwesome
+import { FontAwesome } from "@expo/vector-icons";
 
 const ProductCard = () => {
+  const [isLiked, setIsLiked] = useState(false);
+
   return (
     <View style={styles.container}>
       <Image
         source={require("../assets/girl2.png")}
         style={styles.coverImage}
       />
-      {/* เพิ่มส่วนแสดงชื่อและราคาเข้ามา */}
       <View style={styles.contentContainer}>
         <Text style={styles.title}>Test</Text>
         <Text style={styles.price}>$9.99</Text>
       </View>
-            <View style={styles.likeContainer}>
-        <AntDesign name="heart" color={'red'} size={15} />
-      </View>
+      <TouchableOpacity
+        onPress={() => setIsLiked(!isLiked)}
+        style={styles.likeContainer}
+      >
+        {isLiked ? (
+          // 2. เปลี่ยน Component และชื่อไอคอน
+          <FontAwesome name="heart" color={"red"} size={15} />
+        ) : (
+          // 2. เปลี่ยน Component และชื่อไอคอน (hearto -> heart-o)
+          <FontAwesome name="heart-o" color={"black"} size={15} />
+        )}
+      </TouchableOpacity>
     </View>
   );
 };
@@ -34,19 +45,18 @@ const styles = StyleSheet.create({
     width: "100%",
     borderRadius: 20,
   },
-  // เพิ่ม styles สำหรับชื่อและราคา
   title: {
     fontSize: 18,
     fontWeight: "700",
     color: "#444444",
-    marginTop: 10, // เพิ่มระยะห่างด้านบนเล็กน้อย
+    marginTop: 10,
   },
   price: {
     fontSize: 18,
     color: "#444444",
   },
   contentContainer: {
-    paddingHorizontal: 5, // เพิ่มระยะห่างด้านข้างเล็กน้อย
+    paddingHorizontal: 5,
   },
   likeContainer: {
     position: "absolute",
