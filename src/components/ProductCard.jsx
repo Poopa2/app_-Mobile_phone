@@ -1,11 +1,8 @@
 import { Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
-import React, { useState } from "react";
-// 1. เปลี่ยน import จาก AntDesign เป็น FontAwesome
+import React from "react";
 import { FontAwesome } from "@expo/vector-icons";
 
-const ProductCard = () => {
-  const [isLiked, setIsLiked] = useState(false);
-
+const ProductCard = ({ isLiked, setIsLiked }) => {
   return (
     <View style={styles.container}>
       <Image
@@ -21,10 +18,8 @@ const ProductCard = () => {
         style={styles.likeContainer}
       >
         {isLiked ? (
-          // 2. เปลี่ยน Component และชื่อไอคอน
           <FontAwesome name="heart" color={"red"} size={15} />
         ) : (
-          // 2. เปลี่ยน Component และชื่อไอคอน (hearto -> heart-o)
           <FontAwesome name="heart-o" color={"black"} size={15} />
         )}
       </TouchableOpacity>
@@ -65,5 +60,6 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     right: 10,
     top: 10,
+    zIndex: 1,
   },
 });
