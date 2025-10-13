@@ -41,7 +41,7 @@ const HomeScreen = () => {
               <Category />
             </>
           }
-          data={[1, 2, 3, 4, 5, 6]}
+          data={[1, 2, 3, 4, 5, 6]} // <-- กลับมาใช้ข้อมูลจำลอง
           renderItem={({ item }) => (
             <ProductCard isLiked={isLiked} setIsLiked={setIsLiked} />
           )}
@@ -56,8 +56,9 @@ const HomeScreen = () => {
 
 export default HomeScreen;
 
+// ... styles เหมือนเดิม
 const styles = StyleSheet.create({
-  container: {
+    container: {
     flex: 1,
     backgroundColor: "white",
     paddingTop: Platform.OS === "android" ? 25 : 0,
